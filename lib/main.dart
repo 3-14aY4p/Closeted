@@ -1,9 +1,17 @@
+import 'package:closeted/models/wardrobe.dart';
+import 'package:closeted/pages/favorites_page.dart';
 import 'package:flutter/material.dart';
 import 'package:closeted/pages/home_page.dart';
 import 'package:closeted/pages/intro_page.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => Wardrobe(),
+      child: const MainApp(),
+    ),
+  );
 }
 
 class MainApp extends StatelessWidget {
@@ -15,10 +23,11 @@ class MainApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(fontFamily: "Poppins"),
 
-      home: IntroPage(),
+      home: const IntroPage(),
       routes: {
         '/intropage': (context) => const IntroPage(),
         '/homepage': (context) => const HomePage(),
+        '/favoritespage': (context) => const FavoritesPage(),
       },
     );
   }

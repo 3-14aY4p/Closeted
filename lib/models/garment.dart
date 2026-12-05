@@ -1,17 +1,27 @@
 class Garment {
-  String name;
-  String type; // enum: innerwear, top, bottom, footwear, accessory
-  String material;
-  String season; // enum: hot, cold
   String imgPath;
-  bool isFavorite;
+  String name;
+  String color;
+  String type; // enum: innerwear, tops, bottoms, footwear, accessory
+  String size; // enum: XS, S, M, L, XL, 2XL, 3XL, custom: ...
+  List<String> materials;
+  String brand;
+
+  bool isFavourite;
 
   Garment({
-    required this.name,
-    required this.type,
-    required this.material,
-    required this.season,
     required this.imgPath,
-    this.isFavorite = false,
+    required this.name,
+    required this.color,
+    required this.type,
+    required this.size,
+    required this.materials,
+    required this.brand,
+
+    this.isFavourite = false,
   });
+
+  void toggleFavorite() {
+    isFavourite = !isFavourite;
+  }
 }

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:closeted/themes/colors.dart';
+import 'package:flutter/material.dart';
 
 class SecondaryButton extends StatelessWidget {
   final void Function()? onPressed;

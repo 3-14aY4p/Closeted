@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:closeted/components/sec_button.dart';
 import 'package:closeted/themes/colors.dart';
+import 'package:flutter/material.dart';
 
 class IntroPage extends StatelessWidget {
   const IntroPage({super.key});

@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:closeted/components/label_tag.dart';
 import 'package:closeted/models/garment.dart';
 import 'package:closeted/themes/colors.dart';
+import 'package:flutter/material.dart';
 
 class GarmentTile extends StatelessWidget {
   final Garment garment;
@@ -20,7 +21,8 @@ class GarmentTile extends StatelessWidget {
             BoxShadow(color: secondaryColor.withAlpha(160), spreadRadius: 1),
           ],
         ),
-        child: Column(
+        child: Flex(
+          direction: .vertical,
           mainAxisAlignment: .center,
           crossAxisAlignment: .center,
           children: [
@@ -54,26 +56,12 @@ class GarmentTile extends StatelessWidget {
                           ),
                         ),
                         // GARMENT MATERIAL
-                        Flexible(
-                          child: Container(
-                            padding: const .symmetric(
-                              vertical: 4,
-                              horizontal: 12,
-                            ),
-                            decoration: BoxDecoration(
-                              color: accentColor.withAlpha(75),
-                              borderRadius: .circular(8),
-                              border: Border.all(
-                                color: secondaryColor.withAlpha(120),
-                              ),
-                            ),
-                            child: Text(
-                              garment.material,
-                              style: TextStyle(
-                                color: primaryColor,
-                                fontSize: 8,
-                              ),
-                            ),
+                        LabelTag(
+                          text: garment.type,
+                          fontSize: 8,
+                          padding: const .symmetric(
+                            vertical: 4,
+                            horizontal: 12,
                           ),
                         ),
                       ],

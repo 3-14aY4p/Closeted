@@ -1,7 +1,5 @@
-import 'dart:async';
-
-import 'package:closeted/components/pri_button.dart';
 import 'package:closeted/components/sec_button.dart';
+import 'package:closeted/components/ter_button.dart';
 import 'package:closeted/models/garment.dart';
 import 'package:closeted/models/wardrobe.dart';
 import 'package:closeted/themes/colors.dart';
@@ -31,13 +29,13 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
         content: Text(
           "Delete from wardrobe?",
           style: TextStyle(
-            color: primaryColor,
+            color: textColor,
             fontSize: 16,
             fontWeight: FontWeight(500),
           ),
         ),
         actions: [
-          PrimaryButton(
+          SecondaryButton(
             onPressed: () {
               wardrobe.removeFromWardrobe(widget.garment);
               Navigator.pop(context);
@@ -46,7 +44,7 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
             size: Size.fromWidth(.maxFinite),
             child: Text("Yes"),
           ),
-          SecondaryButton(
+          TertiaryButton(
             onPressed: () {
               Navigator.pop(context);
             },
@@ -58,13 +56,35 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
     );
   }
 
+  void setFavoritedIcon() {
+    if (widget.garment.isFavourite) {
+      setState(() {
+        favoriteIcon = Icons.favorite;
+      });
+    } else {
+      setState(() {
+        favoriteIcon = Icons.favorite_border;
+      });
+    }
+  }
+
   void toggleFavorite() {
     final wardrobe = context.read<Wardrobe>();
-    final List<Garment> favorites = wardrobe.favorites;
+
+    if (widget.garment.isFavourite) {
+      wardrobe.removeFromFavorites(widget.garment);
+      widget.garment.toggleFavorite(false);
+    } else {
+      wardrobe.addToFavorites(widget.garment);
+      widget.garment.toggleFavorite(true);
+    }
+    setFavoritedIcon();
   }
 
   @override
   Widget build(BuildContext context) {
+    setFavoritedIcon();
+
     return Scaffold(
       backgroundColor: backgroundColor,
       appBar: AppBar(
@@ -107,7 +127,12 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
             Container(
               clipBehavior: .antiAlias,
               decoration: BoxDecoration(borderRadius: .circular(16)),
-              child: Image.asset(widget.garment.imgPath, fit: .cover),
+              child: Image.asset(
+                widget.garment.imgPath.isNotEmpty
+                    ? widget.garment.imgPath
+                    : "lib/assets/images/blank.png",
+                fit: .cover,
+              ),
             ),
 
             const SizedBox(height: 12),
@@ -119,6 +144,7 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
                 Text(
                   widget.garment.name,
                   style: TextStyle(
+                    color: textColor,
                     fontFamily: "Lora",
                     fontSize: 20,
                     fontWeight: FontWeight(600),
@@ -133,9 +159,32 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
 
             const SizedBox(height: 8),
 
-            Divider(color: accentColor.withAlpha(120)),
+            Divider(color: tertiaryColor.withAlpha(120)),
 
             const SizedBox(height: 8),
+
+            // CATEGORY
+            Text(
+              "Category:",
+              style: TextStyle(
+                color: secondaryColor,
+                fontFamily: "Lora",
+                fontSize: 12,
+                fontWeight: FontWeight(500),
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            Padding(
+              padding: const .only(left: 12),
+              child: Text(
+                widget.garment.category,
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight(500)),
+              ),
+            ),
+
+            const SizedBox(height: 16),
 
             // COLOR
             Text(
@@ -154,29 +203,6 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
               padding: const .only(left: 12),
               child: Text(
                 widget.garment.color,
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight(500)),
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            // TYPE
-            Text(
-              "Type:",
-              style: TextStyle(
-                color: secondaryColor,
-                fontFamily: "Lora",
-                fontSize: 12,
-                fontWeight: FontWeight(500),
-              ),
-            ),
-
-            const SizedBox(height: 8),
-
-            Padding(
-              padding: const .only(left: 12),
-              child: Text(
-                widget.garment.type,
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight(500)),
               ),
             ),
@@ -227,7 +253,7 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
                         RegExp("\\[|\\]"),
                         "",
                       )
-                    : "(unknown)",
+                    : "(Unknown)",
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight(500)),
               ),
             ),

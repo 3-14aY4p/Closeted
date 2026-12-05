@@ -27,11 +27,37 @@ class GarmentTile extends StatelessWidget {
           crossAxisAlignment: .center,
           children: [
             // GARMENT PICTURE
-            Image.asset(
-              garment.imgPath,
-              fit: .cover,
-              height: 100,
-              width: double.maxFinite,
+            Stack(
+              alignment: .topRight,
+              children: [
+                Image.asset(
+                  garment.imgPath.isNotEmpty
+                      ? garment.imgPath
+                      : "lib/assets/images/blank.png",
+                  fit: .cover,
+                  height: 100,
+                  width: double.maxFinite,
+                ),
+                garment.isFavourite
+                    ? Positioned(
+                        top: 4,
+                        right: 4,
+                        child: Container(
+                          height: 32,
+                          width: 32,
+                          decoration: BoxDecoration(
+                            color: backgroundAltColor.withAlpha(200),
+                            shape: .circle,
+                          ),
+                          child: Icon(
+                            Icons.favorite,
+                            size: 18,
+                            color: secondaryColor.withAlpha(185),
+                          ),
+                        ),
+                      )
+                    : Container(),
+              ],
             ),
             // idk just stuffs
             Expanded(
@@ -51,13 +77,14 @@ class GarmentTile extends StatelessWidget {
                           garment.name,
                           style: TextStyle(
                             color: secondaryColor,
+                            fontFamily: "Lora",
                             fontSize: 12,
-                            fontWeight: FontWeight(600),
+                            fontWeight: FontWeight(700),
                           ),
                         ),
                         // GARMENT MATERIAL
                         LabelTag(
-                          text: garment.type,
+                          text: garment.category,
                           fontSize: 8,
                           padding: const .symmetric(
                             vertical: 4,

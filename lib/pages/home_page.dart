@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:closeted/components/garment_tile.dart';
 import 'package:closeted/components/label_tag.dart';
 import 'package:closeted/components/pri_button.dart';
 import 'package:closeted/components/pri_textfield.dart';
+import 'package:closeted/components/sec_button.dart';
+import 'package:closeted/components/ter_button.dart';
 import 'package:closeted/models/garment.dart';
 import 'package:closeted/models/wardrobe.dart';
 import 'package:closeted/pages/garment_details_page.dart';
@@ -19,6 +23,245 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   // CONTROLLERS
   TextEditingController searchFieldController = TextEditingController();
+  TextEditingController nameController = TextEditingController();
+  TextEditingController colorController = TextEditingController();
+  TextEditingController categoryController = TextEditingController();
+  TextEditingController sizeController = TextEditingController();
+  TextEditingController materialsController = TextEditingController();
+  TextEditingController brandController = TextEditingController();
+
+  void viewFavorites() {
+    Navigator.pushNamed(context, '/favoritespage');
+  }
+
+  // NAVIGATE TO DETAIL PAGE
+  void viewGarmentDetails(int index) {
+    final wardrobe = context.read<Wardrobe>();
+    final List<Garment> catalog = wardrobe.wardrobe;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: ((context) => GarmentDetailsPage(garment: catalog[index])),
+      ),
+    );
+  }
+
+  void addNewGarment() {
+    final wardrobe = context.read<Wardrobe>();
+
+    nameController.clear();
+    colorController.clear();
+    categoryController.clear();
+    sizeController.clear();
+    materialsController.clear();
+    brandController.clear();
+
+    showDialog(
+      barrierDismissible: false,
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(
+          "Add new garment",
+          style: TextStyle(
+            color: secondaryColor,
+            fontSize: 16,
+            fontWeight: FontWeight(600),
+          ),
+        ),
+        content: ListView(
+          shrinkWrap: true,
+          children: [
+            DropdownMenu(
+              initialSelection: "Tops",
+
+              textStyle: TextStyle(
+                color: primaryColor,
+                fontSize: 12,
+                fontWeight: FontWeight(500),
+              ),
+              menuStyle: MenuStyle(
+                maximumSize: WidgetStatePropertyAll(Size.fromWidth(160)),
+                shadowColor: WidgetStatePropertyAll(Colors.transparent),
+                backgroundColor: WidgetStatePropertyAll(backgroundColor),
+                side: WidgetStatePropertyAll(
+                  BorderSide(color: secondaryColor.withAlpha(175)),
+                ),
+              ),
+              width: .maxFinite,
+              label: Text(
+                "Category",
+                style: TextStyle(color: secondaryColor, fontSize: 12),
+              ),
+              controller: categoryController,
+              inputDecorationTheme: InputDecorationTheme(
+                suffixIconColor: tertiaryColor,
+
+                fillColor: Colors.white,
+                filled: true,
+
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: tertiaryColor, width: 1),
+                  borderRadius: .circular(16),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: secondaryColor, width: 1),
+                  borderRadius: .circular(16),
+                ),
+              ),
+              dropdownMenuEntries: [
+                DropdownMenuEntry(
+                  value: "Tops",
+                  label: "Tops",
+                  style: ButtonStyle(
+                    textStyle: WidgetStatePropertyAll(
+                      TextStyle(
+                        fontFamily: "Poppins",
+                        fontSize: 12,
+                        fontWeight: FontWeight(500),
+                      ),
+                    ),
+                    foregroundColor: WidgetStatePropertyAll(secondaryColor),
+                  ),
+                ),
+                DropdownMenuEntry(
+                  value: "Bottoms",
+                  label: "Bottoms",
+                  style: ButtonStyle(
+                    textStyle: WidgetStatePropertyAll(
+                      TextStyle(
+                        fontFamily: "Poppins",
+                        fontSize: 12,
+                        fontWeight: FontWeight(500),
+                      ),
+                    ),
+                    foregroundColor: WidgetStatePropertyAll(secondaryColor),
+                  ),
+                ),
+                DropdownMenuEntry(
+                  value: "Footwear",
+                  label: "Footwear",
+                  style: ButtonStyle(
+                    textStyle: WidgetStatePropertyAll(
+                      TextStyle(
+                        fontFamily: "Poppins",
+                        fontSize: 12,
+                        fontWeight: FontWeight(500),
+                      ),
+                    ),
+                    foregroundColor: WidgetStatePropertyAll(secondaryColor),
+                  ),
+                ),
+                DropdownMenuEntry(
+                  value: "Innerwear",
+                  label: "Innerwear",
+                  style: ButtonStyle(
+                    textStyle: WidgetStatePropertyAll(
+                      TextStyle(
+                        fontFamily: "Poppins",
+                        fontSize: 12,
+                        fontWeight: FontWeight(500),
+                      ),
+                    ),
+                    foregroundColor: WidgetStatePropertyAll(secondaryColor),
+                  ),
+                ),
+                DropdownMenuEntry(
+                  value: "Accessory",
+                  label: "Accessory",
+                  style: ButtonStyle(
+                    textStyle: WidgetStatePropertyAll(
+                      TextStyle(
+                        fontFamily: "Poppins",
+                        fontSize: 12,
+                        fontWeight: FontWeight(500),
+                      ),
+                    ),
+                    foregroundColor: WidgetStatePropertyAll(secondaryColor),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            PrimaryTextField(
+              controller: nameController,
+              hintText: "School T-shirt",
+              labelText: "Name",
+            ),
+            const SizedBox(height: 8),
+            PrimaryTextField(
+              controller: colorController,
+              hintText: "Purple",
+              labelText: "Color",
+            ),
+            const SizedBox(height: 8),
+            PrimaryTextField(
+              controller: sizeController,
+              hintText: "XL",
+              labelText: "Size",
+            ),
+            const SizedBox(height: 8),
+            PrimaryTextField(
+              controller: materialsController,
+              hintText: "Cotton, Active Dry",
+              labelText: "Materials",
+            ),
+            const SizedBox(height: 8),
+            PrimaryTextField(
+              controller: brandController,
+              hintText: "A+",
+              labelText: "Brand",
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
+        actions: [
+          SecondaryButton(
+            onPressed: () {
+              if (nameController.text.isEmpty ||
+                  colorController.text.isEmpty ||
+                  categoryController.text.isEmpty ||
+                  sizeController.text.isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text("ERROR: Don't leave fields empty."),
+                    duration: const Duration(seconds: 1),
+                  ),
+                );
+                return;
+              }
+
+              Garment newGarment = Garment(
+                imgPath: "",
+                name: nameController.text.trim(),
+                color: colorController.text.trim(),
+                category: categoryController.text.trim(),
+                size: sizeController.text.trim(),
+                materials: materialsController.text.trim().isNotEmpty
+                    ? materialsController.text.split("\\s*,\\s*")
+                    : [],
+                brand: brandController.text.trim().isNotEmpty
+                    ? brandController.text.trim()
+                    : "(Unknown)",
+              );
+              wardrobe.addToWardrobe(newGarment);
+
+              Navigator.pop(context);
+            },
+            size: Size.fromWidth(.maxFinite),
+            child: Text("Yes"),
+          ),
+          TertiaryButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            size: Size.fromWidth(.maxFinite),
+            child: Text("No"),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +273,7 @@ class _HomePageState extends State<HomePage> {
           surfaceTintColor: Colors.transparent,
           toolbarHeight: 88,
           elevation: 0,
-          leading: Icon(Icons.menu, color: textAltColor, size: 28),
+          leading: Icon(Icons.spa, color: secondaryColor, size: 28),
           title: Text(
             "Closeted",
             style: TextStyle(fontSize: 32, fontWeight: FontWeight(600)),
@@ -38,14 +281,14 @@ class _HomePageState extends State<HomePage> {
           centerTitle: true,
           actions: [
             IconButton(
-              onPressed: () => viewFavorites(),
-              icon: Icon(Icons.favorite_border, color: accentColor),
+              onPressed: viewFavorites,
+              icon: Icon(Icons.favorite_border, color: secondaryColor),
             ),
           ],
         ),
 
         floatingActionButton: IconButton(
-          onPressed: () {}, // TODO: onAddPressed
+          onPressed: addNewGarment,
           icon: Container(
             height: 54,
             width: 54,
@@ -125,7 +368,7 @@ class _HomePageState extends State<HomePage> {
                 controller: searchFieldController,
                 hintText: "T-Shirt, Trousers, Sneakers, etc.",
                 suffix: GestureDetector(
-                  child: Icon(Icons.search, color: accentColor),
+                  child: Icon(Icons.search, color: tertiaryColor),
                 ),
               ),
 
@@ -180,7 +423,7 @@ class _HomePageState extends State<HomePage> {
                   crossAxisSpacing: 16,
                   mainAxisExtent: 160,
                 ),
-                itemCount: value.wardrobe.length,
+                itemCount: value.totalGarments,
                 itemBuilder: (context, index) => GarmentTile(
                   garment: value.wardrobe[index],
                   onTap: () => viewGarmentDetails(index),
@@ -189,24 +432,6 @@ class _HomePageState extends State<HomePage> {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  void viewFavorites() {
-    Navigator.pushNamed(context, '/favoritespage');
-  }
-
-  // NAVIGATE TO DETAIL PAGE
-  void viewGarmentDetails(int index) {
-    // WARDROBE
-    final wardrobe = context.read<Wardrobe>();
-    final List<Garment> catalog = wardrobe.wardrobe;
-
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: ((context) => GarmentDetailsPage(garment: catalog[index])),
       ),
     );
   }

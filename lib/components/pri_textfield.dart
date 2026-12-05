@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 class PrimaryTextField extends StatelessWidget {
   final TextEditingController controller;
   final String hintText;
+  final String labelText;
   final Widget? prefix;
   final Widget? suffix;
   final bool? obscureText;
@@ -16,6 +17,7 @@ class PrimaryTextField extends StatelessWidget {
     super.key,
     required this.controller,
     required this.hintText,
+    this.labelText = "",
     this.prefix,
     this.suffix,
     this.obscureText,
@@ -28,6 +30,11 @@ class PrimaryTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      style: TextStyle(
+        color: primaryColor,
+        fontSize: 12,
+        fontWeight: FontWeight(500),
+      ),
       controller: controller,
       obscureText: obscureText ?? false,
       minLines: minLines ?? 1,
@@ -41,7 +48,14 @@ class PrimaryTextField extends StatelessWidget {
         suffixIcon: suffix,
 
         hintText: hintText,
-        hintStyle: TextStyle(fontSize: 14, color: accentColor),
+        hintStyle: TextStyle(fontSize: 12, color: tertiaryColor),
+
+        label: labelText.isNotEmpty
+            ? Text(
+                labelText,
+                style: TextStyle(color: secondaryColor, fontSize: 12),
+              )
+            : null,
 
         hoverColor: Colors.transparent,
 
@@ -49,7 +63,7 @@ class PrimaryTextField extends StatelessWidget {
         filled: true,
 
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: accentColor, width: 1),
+          borderSide: BorderSide(color: tertiaryColor, width: 1),
           borderRadius: .circular(16),
         ),
         focusedBorder: OutlineInputBorder(

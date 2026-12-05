@@ -28,6 +28,7 @@ class PrimaryButton extends StatelessWidget {
           color: onPressed != null ? primaryColor : Colors.transparent,
           width: 2,
         ),
+        shadowColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: .circular(radius ?? 12)),
       ),
       child: child,

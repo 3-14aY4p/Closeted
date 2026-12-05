@@ -20,7 +20,7 @@ class LabelTag extends StatelessWidget {
     return Container(
       padding: padding ?? const .symmetric(vertical: 6, horizontal: 12),
       decoration: BoxDecoration(
-        color: accentColor.withAlpha(75),
+        color: tertiaryColor.withAlpha(75),
         borderRadius: .circular(borderRadius ?? 8),
         border: Border.all(color: secondaryColor.withAlpha(120)),
       ),

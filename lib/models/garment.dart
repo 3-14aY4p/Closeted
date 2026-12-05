@@ -2,7 +2,7 @@ class Garment {
   String imgPath;
   String name;
   String color;
-  String type; // enum: innerwear, tops, bottoms, footwear, accessory
+  String category; // enum: innerwear, tops, bottoms, footwear, accessory
   String size; // enum: XS, S, M, L, XL, 2XL, 3XL, custom: ...
   List<String> materials;
   String brand;
@@ -13,7 +13,7 @@ class Garment {
     required this.imgPath,
     required this.name,
     required this.color,
-    required this.type,
+    required this.category,
     required this.size,
     required this.materials,
     required this.brand,
@@ -21,7 +21,7 @@ class Garment {
     this.isFavourite = false,
   });
 
-  void toggleFavorite() {
-    isFavourite = !isFavourite;
+  void toggleFavorite(bool state) {
+    isFavourite = state;
   }
 }

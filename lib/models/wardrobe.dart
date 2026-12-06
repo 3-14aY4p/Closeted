@@ -104,6 +104,9 @@ class Wardrobe extends ChangeNotifier {
     notifyListeners();
   }
   void removeFromWardrobe(Garment garment) {
+    if (favorites.contains(garment)) {
+      removeFromFavorites(garment);
+    }
     wardrobe.remove(garment);
     notifyListeners();
   }

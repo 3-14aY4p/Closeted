@@ -224,6 +224,22 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
                         ),
                       ),
                       DropdownMenuEntry(
+                        value: "Headwear",
+                        label: "Headwear",
+                        style: ButtonStyle(
+                          textStyle: WidgetStatePropertyAll(
+                            TextStyle(
+                              fontFamily: "Poppins",
+                              fontSize: 12,
+                              fontWeight: FontWeight(500),
+                            ),
+                          ),
+                          foregroundColor: WidgetStatePropertyAll(
+                            secondaryColor,
+                          ),
+                        ),
+                      ),
+                      DropdownMenuEntry(
                         value: "Innerwear",
                         label: "Innerwear",
                         style: ButtonStyle(
@@ -303,8 +319,7 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
                         if (imageFile == null ||
                             nameController.text.isEmpty ||
                             colorController.text.isEmpty ||
-                            categoryController.text.isEmpty ||
-                            sizeController.text.isEmpty) {
+                            categoryController.text.isEmpty) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text("ERROR: Don't leave fields empty."),
@@ -319,7 +334,9 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
                           name: nameController.text.trim(),
                           color: colorController.text.trim(),
                           category: categoryController.text.trim(),
-                          size: sizeController.text.trim(),
+                          size: sizeController.text.trim().isNotEmpty
+                              ? sizeController.text.trim()
+                              : "(Unknown)",
                           materials: materialsController.text.trim().isNotEmpty
                               ? materialsController.text.trim()
                               : "(Unknown)",

@@ -31,6 +31,9 @@ class Wardrobe extends ChangeNotifier {
         addToFavorites(g);
       }
     }
+    // half-assed fix lol
+    await Future.delayed(const Duration(milliseconds: 100), () {});
+
     notifyListeners();
   }
 

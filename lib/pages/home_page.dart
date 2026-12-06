@@ -42,10 +42,15 @@ class _HomePageState extends State<HomePage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    super.initState();
+
     final wardrobe = context.read<Wardrobe>();
     wardrobe.updateWardrobe();
+  }
 
+  @override
+  Widget build(BuildContext context) {
     return Consumer<Wardrobe>(
       builder: (context, value, child) => Scaffold(
         backgroundColor: backgroundColor,

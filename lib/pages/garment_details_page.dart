@@ -69,8 +69,6 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
   }
 
   void setFavoritedIcon() {
-    final wardrobe = context.read<Wardrobe>();
-
     if (widget.garment.isFavourite) {
       setState(() {
         favoriteIcon = Icons.favorite;
@@ -80,16 +78,21 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
         favoriteIcon = Icons.favorite_border;
       });
     }
-    wardrobe.updateWardrobe();
   }
 
   void toggleFavorite() {
+    final wardrobe = context.read<Wardrobe>();
+    Garment editedGarment = widget.garment;
+
     if (widget.garment.isFavourite) {
-      widget.garment.toggleFavorite(false);
+      editedGarment.toggleFavorite(false);
     } else {
-      widget.garment.toggleFavorite(true);
+      editedGarment.toggleFavorite(true);
     }
     setFavoritedIcon();
+
+    wardrobe.editGarment(widget.garment, editedGarment);
+    wardrobe.updateWardrobe();
   }
 
   @override

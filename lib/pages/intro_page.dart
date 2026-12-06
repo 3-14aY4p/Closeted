@@ -28,7 +28,7 @@ class IntroPage extends StatelessWidget {
                   height: 100,
                   width: 100,
                   child: Image.asset(
-                    "lib/assets/icons/button.png",
+                    "lib/assets/icons/icon.png",
                     color: textColor,
                   ),
                 ),

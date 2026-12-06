@@ -35,6 +35,13 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
     final pickedFile = await picker.pickImage(source: source);
 
     if (pickedFile != null) {
+      if (!Platform.isAndroid) {
+        setState(() {
+          imageFile = File(pickedFile.path);
+        });
+        return;
+      }
+
       final CroppedFile? croppedFile = await ImageCropper().cropImage(
         sourcePath: pickedFile.path,
         aspectRatio: CropAspectRatio(ratioX: 1, ratioY: 1),
@@ -49,7 +56,6 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
           ),
         ],
       );
-
       if (croppedFile != null) {
         setState(() {
           imageFile = File(croppedFile.path);
@@ -113,7 +119,7 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
                     direction: .horizontal,
                     children: [
                       IconButton(
-                        onPressed: () => pickImage(ImageSource.camera),
+                        onPressed: () => Platform.isAndroid ? pickImage(ImageSource.camera) : null,
                         icon: Icon(
                           Icons.camera_alt_outlined,
                           color: secondaryColor,
@@ -216,6 +222,22 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
                         ),
                       ),
                       DropdownMenuEntry(
+                        value: "Headwear",
+                        label: "Headwear",
+                        style: ButtonStyle(
+                          textStyle: WidgetStatePropertyAll(
+                            TextStyle(
+                              fontFamily: "Poppins",
+                              fontSize: 12,
+                              fontWeight: FontWeight(500),
+                            ),
+                          ),
+                          foregroundColor: WidgetStatePropertyAll(
+                            secondaryColor,
+                          ),
+                        ),
+                      ),
+                      DropdownMenuEntry(
                         value: "Innerwear",
                         label: "Innerwear",
                         style: ButtonStyle(
@@ -294,8 +316,7 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
                       onPressed: () {
                         if (nameController.text.isEmpty ||
                             colorController.text.isEmpty ||
-                            categoryController.text.isEmpty ||
-                            sizeController.text.isEmpty) {
+                            categoryController.text.isEmpty) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text("ERROR: Don't leave fields empty."),
@@ -312,7 +333,9 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
                           name: nameController.text.trim(),
                           color: colorController.text.trim(),
                           category: categoryController.text.trim(),
-                          size: sizeController.text.trim(),
+                          size: sizeController.text.trim().isNotEmpty
+                              ? sizeController.text.trim()
+                              : "(Unknown)",
                           materials: materialsController.text.trim().isNotEmpty
                               ? materialsController.text.trim()
                               : "(Unknown)",

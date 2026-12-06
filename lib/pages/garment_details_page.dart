@@ -42,14 +42,14 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
               Navigator.pop(context);
               Navigator.pop(context);
             },
-            size: Size.fromWidth(.maxFinite),
+            size: Size.fromWidth(120),
             child: Text("Yes"),
           ),
           TertiaryButton(
             onPressed: () {
               Navigator.pop(context);
             },
-            size: Size.fromWidth(.maxFinite),
+            size: Size.fromWidth(120),
             child: Text("No"),
           ),
         ],

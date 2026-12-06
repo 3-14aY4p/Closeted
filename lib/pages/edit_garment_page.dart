@@ -6,6 +6,7 @@ import 'package:closeted/components/sec_button.dart';
 import 'package:closeted/components/ter_button.dart';
 import 'package:closeted/models/garment.dart';
 import 'package:closeted/models/wardrobe.dart';
+import 'package:closeted/pages/garment_details_page.dart';
 import 'package:closeted/themes/colors.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -36,6 +37,13 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
     final pickedFile = await picker.pickImage(source: source);
 
     if (pickedFile != null) {
+      if (!Platform.isAndroid) {
+        setState(() {
+          imageFile = File(pickedFile.path);
+        });
+        return;
+      }
+
       final CroppedFile? croppedFile = await ImageCropper().cropImage(
         sourcePath: pickedFile.path,
         aspectRatio: CropAspectRatio(ratioX: 1, ratioY: 1),
@@ -50,7 +58,6 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
           ),
         ],
       );
-
       if (croppedFile != null) {
         setState(() {
           imageFile = File(croppedFile.path);
@@ -65,8 +72,6 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
 
   @override
   Widget build(BuildContext context) {
-    imageFile = widget.garment.imgFile;
-
     nameController.text = widget.garment.name;
     colorController.text = widget.garment.color;
     categoryController.text = widget.garment.category;
@@ -123,7 +128,7 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
                     direction: .horizontal,
                     children: [
                       IconButton(
-                        onPressed: () => pickImage(ImageSource.camera),
+                        onPressed: () => Platform.isAndroid ? pickImage(ImageSource.camera) : null,
                         icon: Icon(
                           Icons.camera_alt_outlined,
                           color: secondaryColor,
@@ -226,6 +231,22 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
                         ),
                       ),
                       DropdownMenuEntry(
+                        value: "Headwear",
+                        label: "Headwear",
+                        style: ButtonStyle(
+                          textStyle: WidgetStatePropertyAll(
+                            TextStyle(
+                              fontFamily: "Poppins",
+                              fontSize: 12,
+                              fontWeight: FontWeight(500),
+                            ),
+                          ),
+                          foregroundColor: WidgetStatePropertyAll(
+                            secondaryColor,
+                          ),
+                        ),
+                      ),
+                      DropdownMenuEntry(
                         value: "Innerwear",
                         label: "Innerwear",
                         style: ButtonStyle(
@@ -304,8 +325,7 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
                       onPressed: () {
                         if (nameController.text.isEmpty ||
                             colorController.text.isEmpty ||
-                            categoryController.text.isEmpty ||
-                            sizeController.text.isEmpty) {
+                            categoryController.text.isEmpty) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text("ERROR: Don't leave fields empty."),
@@ -322,7 +342,9 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
                           name: nameController.text.trim(),
                           color: colorController.text.trim(),
                           category: categoryController.text.trim(),
-                          size: sizeController.text.trim(),
+                          size: sizeController.text.trim().isNotEmpty
+                              ? sizeController.text.trim()
+                              : "(Unknown)",
                           materials: materialsController.text.trim().isNotEmpty
                               ? materialsController.text.trim()
                               : "(Unknown)",
@@ -330,9 +352,16 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
                               ? brandController.text.trim()
                               : "(Unknown)",
                         );
-                        wardrobe.addToWardrobe(newGarment);
+                        wardrobe.editGarment(widget.garment, newGarment);
 
                         Navigator.pop(context);
+                        Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: ((context) => GarmentDetailsPage(garment: newGarment)),
+                          ),
+                        );
                       },
                       size: Size.fromWidth(.maxFinite),
                       child: Text("Save"),

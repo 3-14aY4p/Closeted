@@ -1,8 +1,9 @@
 import 'package:closeted/models/wardrobe.dart';
 import 'package:closeted/pages/favorites_page.dart';
-import 'package:flutter/material.dart';
 import 'package:closeted/pages/home_page.dart';
 import 'package:closeted/pages/intro_page.dart';
+import 'package:closeted/pages/new_garment_page.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -28,6 +29,7 @@ class MainApp extends StatelessWidget {
         '/intropage': (context) => const IntroPage(),
         '/homepage': (context) => const HomePage(),
         '/favoritespage': (context) => const FavoritesPage(),
+        '/newgarmentpage': (context) => const NewGarmentPage(),
       },
     );
   }

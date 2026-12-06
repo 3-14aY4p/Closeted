@@ -4,7 +4,7 @@ import 'package:closeted/models/garment.dart';
 import 'package:closeted/models/wardrobe.dart';
 import 'package:closeted/pages/garment_details_page.dart';
 import 'package:closeted/themes/colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class FavoritesPage extends StatefulWidget {

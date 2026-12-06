@@ -10,8 +10,19 @@ dependencies:
   flutter:
     sdk: flutter
 
+  # updated my sdk and suddenly i needed this
+  material_ui: ^1.12.0
+
   # le source of truth
   provider: ^6.1.5+1
+
+  # image stuffs
+  image_picker: ^1.2.4
+  image_cropper: ^14.0.0
+
+  # local storage
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
 
 dev_dependencies:
   flutter_test:

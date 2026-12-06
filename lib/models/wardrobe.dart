@@ -1,36 +1,36 @@
 import 'package:closeted/models/garment.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Wardrobe extends ChangeNotifier {
   // MAIN COLLECTION
   final List<Garment> _wardrobe = [
-    Garment(
-      imgPath: "lib/assets/images/samples/shirt_1.jpg",
-      name: "Black Shirt",
-      color: "Black",
-      category: "Tops",
-      size: "XL",
-      materials: ["Cotton", "Polyester"],
-      brand: "(Unknown)",
-    ),
-    Garment(
-      imgPath: "lib/assets/images/samples/pants_1.jpg",
-      name: "Beige Slacks",
-      color: "Beige",
-      category: "Bottoms",
-      size: "L",
-      materials: [],
-      brand: "(Unknown)",
-    ),
-    Garment(
-      imgPath: "lib/assets/images/samples/shoes_1.jpg",
-      name: "Beige Converse",
-      color: "Beige",
-      category: "Footwear",
-      size: "39",
-      materials: ["Canvas"],
-      brand: "Sketchers",
-    ),
+    // Garment(
+    //   imgFile: File("lib/assets/images/samples/shirt_1.jpg"),
+    //   name: "Black Shirt",
+    //   color: "Black",
+    //   category: "Tops",
+    //   size: "XL",
+    //   materials: ["Cotton", "Polyester"],
+    //   brand: "(Unknown)",
+    // ),
+    // Garment(
+    //   imgFile: File("lib/assets/images/samples/pants_1.jpg"),
+    //   name: "Beige Slacks",
+    //   color: "Beige",
+    //   category: "Bottoms",
+    //   size: "L",
+    //   materials: [],
+    //   brand: "(Unknown)",
+    // ),
+    // Garment(
+    //   imgFile: File("lib/assets/images/samples/shoes_1.jpg"),
+    //   name: "Beige Converse",
+    //   color: "Beige",
+    //   category: "Footwear",
+    //   size: "39",
+    //   materials: ["Canvas"],
+    //   brand: "Sketchers",
+    // ),
   ];
 
   // FAVORITES COLLECTION

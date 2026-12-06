@@ -1,7 +1,7 @@
 import 'package:closeted/components/label_tag.dart';
 import 'package:closeted/models/garment.dart';
 import 'package:closeted/themes/colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GarmentTile extends StatelessWidget {
   final Garment garment;
@@ -30,10 +30,8 @@ class GarmentTile extends StatelessWidget {
             Stack(
               alignment: .topRight,
               children: [
-                Image.asset(
-                  garment.imgPath.isNotEmpty
-                      ? garment.imgPath
-                      : "lib/assets/images/blank.png",
+                Image.file(
+                  garment.imgFile,
                   fit: .cover,
                   height: 100,
                   width: double.maxFinite,

@@ -3,7 +3,7 @@ import 'package:closeted/components/ter_button.dart';
 import 'package:closeted/models/garment.dart';
 import 'package:closeted/models/wardrobe.dart';
 import 'package:closeted/themes/colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class GarmentDetailsPage extends StatefulWidget {
@@ -126,13 +126,10 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
             // IMAGE
             Container(
               clipBehavior: .antiAlias,
+              height: 300,
+              width: 300,
               decoration: BoxDecoration(borderRadius: .circular(16)),
-              child: Image.asset(
-                widget.garment.imgPath.isNotEmpty
-                    ? widget.garment.imgPath
-                    : "lib/assets/images/blank.png",
-                fit: .cover,
-              ),
+              child: Image.file(widget.garment.imgFile, fit: .cover),
             ),
 
             const SizedBox(height: 12),

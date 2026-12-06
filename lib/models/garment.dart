@@ -1,5 +1,7 @@
+import 'dart:io';
+
 class Garment {
-  String imgPath;
+  File imgFile;
   String name;
   String color;
   String category; // enum: innerwear, tops, bottoms, footwear, accessory
@@ -10,7 +12,7 @@ class Garment {
   bool isFavourite;
 
   Garment({
-    required this.imgPath,
+    required this.imgFile,
     required this.name,
     required this.color,
     required this.category,

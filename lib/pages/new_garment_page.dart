@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:closeted/components/label_tag.dart';
 import 'package:closeted/components/pri_textfield.dart';
+import 'package:closeted/components/sec_button.dart';
 import 'package:closeted/components/ter_button.dart';
 import 'package:closeted/models/garment.dart';
 import 'package:closeted/models/wardrobe.dart';
@@ -10,8 +11,6 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-
-import '../components/sec_button.dart';
 
 class NewGarmentPage extends StatefulWidget {
   const NewGarmentPage({super.key});
@@ -315,8 +314,8 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
                           category: categoryController.text.trim(),
                           size: sizeController.text.trim(),
                           materials: materialsController.text.trim().isNotEmpty
-                              ? materialsController.text.split("\\s*,\\s*")
-                              : [],
+                              ? materialsController.text.trim()
+                              : "(Unknown)",
                           brand: brandController.text.trim().isNotEmpty
                               ? brandController.text.trim()
                               : "(Unknown)",

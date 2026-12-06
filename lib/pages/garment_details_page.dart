@@ -2,6 +2,7 @@ import 'package:closeted/components/sec_button.dart';
 import 'package:closeted/components/ter_button.dart';
 import 'package:closeted/models/garment.dart';
 import 'package:closeted/models/wardrobe.dart';
+import 'package:closeted/pages/edit_garment_page.dart';
 import 'package:closeted/themes/colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -56,6 +57,15 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
     );
   }
 
+  void editGarment() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: ((context) => EditGarmentPage(garment: widget.garment)),
+      ),
+    );
+  }
+
   void setFavoritedIcon() {
     if (widget.garment.isFavourite) {
       setState(() {
@@ -99,14 +109,14 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
         centerTitle: true,
         actions: [
           IconButton(
-            onPressed: () => deleteGarment(),
+            onPressed: deleteGarment,
             icon: Icon(Icons.delete_outline, color: errorColor),
           ),
         ],
       ),
 
       floatingActionButton: IconButton(
-        onPressed: () {}, // TODO: onEditPressed
+        onPressed: editGarment,
         icon: Container(
           height: 54,
           width: 54,
@@ -245,12 +255,7 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
             Padding(
               padding: const .only(left: 12),
               child: Text(
-                widget.garment.materials.isNotEmpty
-                    ? widget.garment.materials.toString().replaceAll(
-                        RegExp("\\[|\\]"),
-                        "",
-                      )
-                    : "(Unknown)",
+                widget.garment.materials,
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight(500)),
               ),
             ),

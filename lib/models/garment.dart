@@ -6,7 +6,7 @@ class Garment {
   String color;
   String category; // enum: innerwear, tops, bottoms, footwear, accessory
   String size; // enum: XS, S, M, L, XL, 2XL, 3XL, custom: ...
-  List<String> materials;
+  String materials;
   String brand;
 
   bool isFavourite;

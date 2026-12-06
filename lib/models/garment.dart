@@ -1,18 +1,35 @@
-import 'dart:io';
+import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
-class Garment {
-  File imgFile;
+part 'garment.g.dart';
+
+@HiveType(typeId: 0)
+class Garment extends HiveObject {
+  @HiveField(0)
+  String imgPath;
+
+  @HiveField(1)
   String name;
+
+  @HiveField(2)
   String color;
-  String category; // enum: innerwear, tops, bottoms, footwear, accessory
-  String size; // enum: XS, S, M, L, XL, 2XL, 3XL, custom: ...
+
+  @HiveField(3)
+  String category;
+
+  @HiveField(4)
+  String size;
+
+  @HiveField(5)
   String materials;
+
+  @HiveField(6)
   String brand;
 
+  @HiveField(7)
   bool isFavourite;
 
   Garment({
-    required this.imgFile,
+    required this.imgPath,
     required this.name,
     required this.color,
     required this.category,

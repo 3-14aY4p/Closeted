@@ -17,7 +17,6 @@ class FavoritesPage extends StatefulWidget {
 class _FavoritesPageState extends State<FavoritesPage> {
   // NAVIGATE TO DETAIL PAGE
   void viewGarmentDetails(int index) {
-    // WARDROBE
     final wardrobe = context.read<Wardrobe>();
     final List<Garment> catalog = wardrobe.favorites;
 
@@ -31,6 +30,9 @@ class _FavoritesPageState extends State<FavoritesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final wardrobe = context.read<Wardrobe>();
+    wardrobe.updateWardrobe();
+
     return Consumer<Wardrobe>(
       builder: (context, value, child) => Scaffold(
         backgroundColor: backgroundColor,

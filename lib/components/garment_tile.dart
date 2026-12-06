@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:closeted/components/label_tag.dart';
 import 'package:closeted/models/garment.dart';
 import 'package:closeted/themes/colors.dart';
@@ -31,7 +33,7 @@ class GarmentTile extends StatelessWidget {
               alignment: .topRight,
               children: [
                 Image.file(
-                  garment.imgFile,
+                  File(garment.imgPath),
                   fit: .cover,
                   height: 100,
                   width: double.maxFinite,

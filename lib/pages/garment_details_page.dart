@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:closeted/components/sec_button.dart';
 import 'package:closeted/components/ter_button.dart';
 import 'package:closeted/models/garment.dart';
@@ -67,6 +69,8 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
   }
 
   void setFavoritedIcon() {
+    final wardrobe = context.read<Wardrobe>();
+
     if (widget.garment.isFavourite) {
       setState(() {
         favoriteIcon = Icons.favorite;
@@ -76,16 +80,13 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
         favoriteIcon = Icons.favorite_border;
       });
     }
+    wardrobe.updateWardrobe();
   }
 
   void toggleFavorite() {
-    final wardrobe = context.read<Wardrobe>();
-
     if (widget.garment.isFavourite) {
-      wardrobe.removeFromFavorites(widget.garment);
       widget.garment.toggleFavorite(false);
     } else {
-      wardrobe.addToFavorites(widget.garment);
       widget.garment.toggleFavorite(true);
     }
     setFavoritedIcon();
@@ -139,7 +140,7 @@ class _GarmentDetailsPageState extends State<GarmentDetailsPage> {
               height: 300,
               width: 300,
               decoration: BoxDecoration(borderRadius: .circular(16)),
-              child: Image.file(widget.garment.imgFile, fit: .cover),
+              child: Image.file(File(widget.garment.imgPath), fit: .cover),
             ),
 
             const SizedBox(height: 12),

@@ -10,6 +10,8 @@ import 'package:closeted/themes/colors.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:path/path.dart';
 import 'package:provider/provider.dart';
 
 class NewGarmentPage extends StatefulWidget {
@@ -28,6 +30,7 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
   TextEditingController materialsController = TextEditingController();
   TextEditingController brandController = TextEditingController();
 
+  String? imagePath;
   File? imageFile;
   final picker = ImagePicker();
 
@@ -50,13 +53,18 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
         ],
       );
 
+      final dirPath = (await getApplicationDocumentsDirectory()).path;
       if (croppedFile != null) {
+        final String fileName = basename(croppedFile.path);
+        await XFile(croppedFile.path).saveTo('$dirPath/$fileName');
         setState(() {
-          imageFile = File(croppedFile.path);
+          imageFile = File('$dirPath/$fileName');
         });
       } else {
+        final String fileName = basename(pickedFile.path);
+        await XFile(pickedFile.path).saveTo('$dirPath/$fileName');
         setState(() {
-          imageFile = File(pickedFile.path);
+          imageFile = File('$dirPath/$fileName');
         });
       }
     }
@@ -291,8 +299,9 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
                   Flexible(
                     flex: 1,
                     child: SecondaryButton(
-                      onPressed: () {
-                        if (nameController.text.isEmpty ||
+                      onPressed: () async {
+                        if (imageFile == null ||
+                            nameController.text.isEmpty ||
                             colorController.text.isEmpty ||
                             categoryController.text.isEmpty ||
                             sizeController.text.isEmpty) {
@@ -306,9 +315,7 @@ class _NewGarmentPageState extends State<NewGarmentPage> {
                         }
 
                         Garment newGarment = Garment(
-                          imgFile: imageFile != null
-                              ? imageFile!
-                              : File("lib/assets/images/blank.png"),
+                          imgPath: imageFile!.path,
                           name: nameController.text.trim(),
                           color: colorController.text.trim(),
                           category: categoryController.text.trim(),

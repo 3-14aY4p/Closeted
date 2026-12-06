@@ -1,39 +1,13 @@
-import 'dart:io';
-
 import 'package:closeted/models/garment.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Wardrobe extends ChangeNotifier {
+  // HIVE BOX
+  final box = Hive.box<Garment>("LOCAL_BOX");
+
   // MAIN COLLECTION
-  final List<Garment> _wardrobe = [
-    Garment(
-      imgFile: File("lib/assets/images/samples/shirt_1.jpg"),
-      name: "Black Shirt",
-      color: "Black",
-      category: "Tops",
-      size: "XL",
-      materials: "Cotton, Polyester",
-      brand: "(Unknown)",
-    ),
-    Garment(
-      imgFile: File("lib/assets/images/samples/pants_1.jpg"),
-      name: "Beige Slacks",
-      color: "Beige",
-      category: "Bottoms",
-      size: "L",
-      materials: "(Unknown)",
-      brand: "(Unknown)",
-    ),
-    Garment(
-      imgFile: File("lib/assets/images/samples/shoes_1.jpg"),
-      name: "Beige Converse",
-      color: "Beige",
-      category: "Footwear",
-      size: "39",
-      materials: "Canvas",
-      brand: "Sketchers",
-    ),
-  ];
+  List<Garment> _wardrobe = [];
 
   // FAVORITES COLLECTION
   final List<Garment> _favorites = [];
@@ -41,28 +15,56 @@ class Wardrobe extends ChangeNotifier {
   List<Garment> get favorites => _favorites;
   int get totalFavorites => favorites.length;
 
-  int get totalGarments => wardrobe.length;
   List<Garment> get wardrobe => _wardrobe;
+  int get totalGarments => wardrobe.length;
 
-  // MODIFY CONTENTS: FAVORITES
-  void addToFavorites(Garment garment) {
-    favorites.add(garment);
+  // UPDATE LIST CONTENTS
+  void retrieveWardrobe() async {
+    _wardrobe = box.values.toList();
+  }
+
+  void updateWardrobe() async {
+    _favorites.clear();
+    retrieveWardrobe();
+    for (Garment g in _wardrobe) {
+      if (g.isFavourite) {
+        addToFavorites(g);
+      }
+    }
     notifyListeners();
   }
 
   // MODIFY CONTENTS: WARDROBE
-  void addToWardrobe(Garment garment) {
-    wardrobe.add(garment);
+  void addToWardrobe(Garment garment) async {
+    await box.add(garment);
+
+    retrieveWardrobe();
     notifyListeners();
+  }
+
+  void removeFromWardrobe(Garment garment) async {
+    if (garment.isFavourite) {
+      removeFromFavorites(garment);
+    }
+    await box.delete(garment.key);
+
+    retrieveWardrobe();
+    notifyListeners();
+  }
+
+  void editGarment(Garment oldGarment, Garment newGarment) async {
+    await box.put(oldGarment.key, newGarment);
+
+    retrieveWardrobe();
+    notifyListeners();
+  }
+
+  // MODIFY CONTENTS: FAVORITES
+  void addToFavorites(Garment garment) {
+    favorites.add(garment);
   }
 
   void removeFromFavorites(Garment garment) {
     favorites.remove(garment);
-    notifyListeners();
-  }
-
-  void removeFromWardrobe(Garment garment) {
-    wardrobe.remove(garment);
-    notifyListeners();
   }
 }

@@ -6,10 +6,13 @@ import 'package:closeted/components/sec_button.dart';
 import 'package:closeted/components/ter_button.dart';
 import 'package:closeted/models/garment.dart';
 import 'package:closeted/models/wardrobe.dart';
+import 'package:closeted/pages/garment_details_page.dart';
 import 'package:closeted/themes/colors.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:path/path.dart';
 import 'package:provider/provider.dart';
 
 class EditGarmentPage extends StatefulWidget {
@@ -29,6 +32,7 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
   TextEditingController materialsController = TextEditingController();
   TextEditingController brandController = TextEditingController();
 
+  String? imagePath;
   File? imageFile;
   final picker = ImagePicker();
 
@@ -51,13 +55,20 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
         ],
       );
 
+      final dirPath = (await getApplicationDocumentsDirectory()).path;
       if (croppedFile != null) {
-        setState(() {
-          imageFile = File(croppedFile.path);
+        setState(() async {
+          final String fileName = basename(croppedFile.path);
+          await XFile(croppedFile.path).saveTo('$dirPath/$fileName');
+
+          imageFile = File('$dirPath/$fileName');
         });
       } else {
-        setState(() {
-          imageFile = File(pickedFile.path);
+        setState(() async {
+          final String fileName = basename(pickedFile.path);
+          await XFile(pickedFile.path).saveTo('$dirPath/$fileName');
+
+          imageFile = File('$dirPath/$fileName');
         });
       }
     }
@@ -65,7 +76,7 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
 
   @override
   Widget build(BuildContext context) {
-    imageFile = widget.garment.imgFile;
+    imageFile = File(widget.garment.imgPath);
 
     nameController.text = widget.garment.name;
     colorController.text = widget.garment.color;
@@ -301,8 +312,9 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
                   Flexible(
                     flex: 1,
                     child: SecondaryButton(
-                      onPressed: () {
-                        if (nameController.text.isEmpty ||
+                      onPressed: () async {
+                        if (imageFile == null ||
+                            nameController.text.isEmpty ||
                             colorController.text.isEmpty ||
                             categoryController.text.isEmpty ||
                             sizeController.text.isEmpty) {
@@ -316,9 +328,7 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
                         }
 
                         Garment newGarment = Garment(
-                          imgFile: imageFile != null
-                              ? imageFile!
-                              : File("lib/assets/images/blank.png"),
+                          imgPath: imageFile!.path,
                           name: nameController.text.trim(),
                           color: colorController.text.trim(),
                           category: categoryController.text.trim(),
@@ -329,10 +339,19 @@ class _EditGarmentPageState extends State<EditGarmentPage> {
                           brand: brandController.text.trim().isNotEmpty
                               ? brandController.text.trim()
                               : "(Unknown)",
+                          isFavourite: widget.garment.isFavourite,
                         );
-                        wardrobe.addToWardrobe(newGarment);
+                        wardrobe.editGarment(widget.garment, newGarment);
 
                         Navigator.pop(context);
+                        Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: ((context) =>
+                                GarmentDetailsPage(garment: newGarment)),
+                          ),
+                        );
                       },
                       size: Size.fromWidth(.maxFinite),
                       child: Text("Save"),

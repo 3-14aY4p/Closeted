@@ -1,12 +1,18 @@
+import 'package:closeted/models/garment.dart';
 import 'package:closeted/models/wardrobe.dart';
 import 'package:closeted/pages/favorites_page.dart';
 import 'package:closeted/pages/home_page.dart';
 import 'package:closeted/pages/intro_page.dart';
 import 'package:closeted/pages/new_garment_page.dart';
+import 'package:hive_ce_flutter/adapters.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-void main() {
+void main() async {
+  await Hive.initFlutter();
+  Hive.registerAdapter(GarmentAdapter());
+  await Hive.openBox<Garment>("LOCAL_BOX");
+
   runApp(
     ChangeNotifierProvider(
       create: (context) => Wardrobe(),
